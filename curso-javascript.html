@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso: JavaScript para Principiantes | Nexora Academy</title>
+    <link rel="stylesheet" href="cursos.css">
+</head>
+
+<body>
+    <!-- HEADER DEL CURSO -->
+    <div class="curso-header-top">
+        <div class="header-container">
+            <div class="logo-back">
+                <button class="back-btn" onclick="volverAlInicio()">←</button>
+                <span>Nexora Academy</span>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">❤️ Vidas</span>
+                    <span class="stat-value vidas" id="vidas">7</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">⭐ XP</span>
+                    <span class="stat-value xp" id="xp">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🏆 Nivel</span>
+                    <span class="stat-value level" id="nivel">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">📊 Progreso</span>
+                    <span class="stat-value" id="progreso">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="course-container">
+        <!-- PANEL DE PROGRESO -->
+        <div class="progress-panel">
+            <h3 class="progress-title">📈 Tu Progreso</h3>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-info">
+                <span class="progress-percent">Completado: <span id="progreso">0</span>%</span>
+                <span class="progress-nivel">Nivel <span id="nivel-actual">1</span>/6</span>
+            </div>
+        </div>
+
+        <!-- CONTENIDO DEL CURSO -->
+        <div class="nivel-container" id="nivel-container">
+            <!-- NIVEL 1: VARIABLES Y TIPOS -->
+            <div class="nivel" data-nivel="1">
+                <h2 class="nivel-titulo">📦 Nivel 1: Variables y Tipos de Datos</h2>
+                <p class="nivel-descripcion">Las variables son contenedores donde guardamos información. JavaScript
+                    tiene tres formas de declararlas: var, let y const.</p>
+
+                <div class="nivel-contenido">
+                    <div class="contenido-titulo">¿Qué es una variable?</div>
+                    <p class="contenido-texto">Una variable es un espacio en la memoria donde guardamos datos. Es como
+                        una caja donde metemos información que queremos usar después.</p>
+
+                    <div class="contenido-titulo">Las tres formas de declarar variables:</div>
+
+                    <p class="contenido-texto"><strong>1. var (antiguo, NO recomendado):</strong></p>
+                    <div class="codigo-ejemplo">var nombre = "Juan";</div>
+
+                    <p class="contenido-texto"><strong>2. let (moderno, recomendado):</strong></p>
+                    <div class="codigo-ejemplo">let edad = 25;</div>
+
+                    <p class="contenido-texto"><strong>3. const (constante, no cambia):</strong></p>
+                    <div class="codigo-ejemplo">const PI = 3.14;</div>
+
+                    <div class="contenido-titulo">Tipos de datos principales:</div>
+                    <p class="contenido-texto">• <strong>String</strong> - Texto: "Hola"</p>
+                    <p class="contenido-texto">• <strong>Number</strong> - Números: 42, 3.14</p>
+                    <p class="contenido-texto">• <strong>Boolean</strong> - true o false</p>
+                    <p class="contenido-texto">• <strong>Array</strong> - Lista: [1, 2, 3]</p>
+                    <p class="contenido-texto">• <strong>Object</strong> - Objeto: {nombre: "Juan"}</p>
+                </div>
+
+                <div class="ejercicio-container">
+                    <h3 class="ejercicio-titulo">✏️ Ejercicio: ¿Cuál es la mejor forma?</h3>
+                    <p class="ejercicio-pregunta">¿Cuál de estos es la forma RECOMENDADA de declarar una variable?</p>
+
+                    <div class="opciones-grid">
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">var nombre =
+                            "Juan";</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'correcta')">let nombre =
+                            "Juan";</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">variable nombre =
+                            "Juan";</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">nombre =
+                            "Juan";</button>
+                    </div>
+
+                    <button class="btn btn-pista"
+                        onclick="mostrarPista('Pista: Debes usar la palabra clave moderna que reemplazó a var')">💡
+                        Pista</button>
+                </div>
+
+                <div class="btn-grupo">
+                    <button class="btn btn-primary" onclick="avanzarNivel()">Siguiente Nivel →</button>
+                </div>
+            </div>
+
+            <!-- NIVEL 2: FUNCIONES -->
+            <div class="nivel oculto" data-nivel="2" style="display: none;">
+                <h2 class="nivel-titulo">🔧 Nivel 2: Funciones</h2>
+                <p class="nivel-descripcion">Las funciones son bloques de código que realizan una tarea específica. Las
+                    usamos para reutilizar código y mantenerlo organizado.</p>
+
+                <div class="nivel-contenido">
+                    <div class="contenido-titulo">¿Qué es una función?</div>
+                    <p class="contenido-texto">Una función es un conjunto de instrucciones que hacen algo específico.
+                        Puedes escribirlas una vez y usarlas muchas veces.</p>
+
+                    <div class="contenido-titulo">Forma tradicional:</div>
+                    <div class="codigo-ejemplo">
+                        function saludar(nombre) {
+                        return "Hola, " + nombre;
+                        }
+                        saludar("Juan"); // "Hola, Juan"
+                    </div>
+
+                    <div class="contenido-titulo">Arrow function (moderna):</div>
+                    <div class="codigo-ejemplo">
+                        const sumar = (a, b) => a + b;
+                        sumar(2, 3); // 5
+                    </div>
+
+                    <div class="contenido-titulo">Partes de una función:</div>
+                    <p class="contenido-texto">• <strong>function</strong> - Palabra clave</p>
+                    <p class="contenido-texto">• <strong>nombre</strong> - El nombre de la función</p>
+                    <p class="contenido-texto">• <strong>parámetros</strong> - Datos que recibe (dentro de paréntesis)
+                    </p>
+                    <p class="contenido-texto">• <strong>return</strong> - Resultado que devuelve</p>
+                </div>
+
+                <div class="ejercicio-container">
+                    <h3 class="ejercicio-titulo">✏️ Ejercicio: Palabra clave de función</h3>
+                    <p class="ejercicio-pregunta">¿Cuál es la palabra clave para crear una función?</p>
+
+                    <div class="opciones-grid">
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">def</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">func</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'correcta')">function</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">fn</button>
+                    </div>
+
+                    <button class="btn btn-pista"
+                        onclick="mostrarPista('Pista: Es la palabra en inglés que significa &quot;función&quot;')">💡
+                        Pista</button>
+                </div>
+
+                <div class="btn-grupo" style="margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="retrocederNivel()">← Anterior</button>
+                    <button class="btn btn-primary" onclick="avanzarNivel()">Siguiente →</button>
+                </div>
+            </div>
+
+            <!-- NIVEL 3: EVENTOS DEL DOM -->
+            <div class="nivel oculto" data-nivel="3" style="display: none;">
+                <h2 class="nivel-titulo">🖱️ Nivel 3: Eventos del DOM</h2>
+                <p class="nivel-descripcion">Los eventos son acciones del usuario (clicks, escritura, etc.). JavaScript
+                    puede "escuchar" estos eventos y hacer algo en respuesta.</p>
+
+                <div class="nivel-contenido">
+                    <div class="contenido-titulo">¿Qué es un evento?</div>
+                    <p class="contenido-texto">Un evento es algo que sucede en la página: el usuario hace click,
+                        escribe, mueve el mouse, etc.</p>
+
+                    <div class="contenido-titulo">Eventos comunes:</div>
+                    <p class="contenido-texto">• <strong>click</strong> - Cuando haces click</p>
+                    <p class="contenido-texto">• <strong>submit</strong> - Cuando envías un formulario</p>
+                    <p class="contenido-texto">• <strong>change</strong> - Cuando cambia un input</p>
+                    <p class="contenido-texto">• <strong>mouseover</strong> - Cuando pasas el mouse</p>
+                    <p class="contenido-texto">• <strong>keydown</strong> - Cuando presionas una tecla</p>
+
+                    <div class="contenido-titulo">Escuchar un evento:</div>
+                    <div class="codigo-ejemplo">
+                        const boton = document.getElementById('miBoton');
+                        boton.addEventListener('click', () => {
+                        console.log('¡Hiciste click!');
+                        });
+                    </div>
+                </div>
+
+                <div class="ejercicio-container">
+                    <h3 class="ejercicio-titulo">✏️ Ejercicio: Método para escuchar eventos</h3>
+                    <p class="ejercicio-pregunta">¿Cuál es el método para escuchar un evento?</p>
+
+                    <div class="opciones-grid">
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">onEvent</button>
+                        <button class="opcion-btn"
+                            onclick="verificarRespuesta(this, 'correcta')">addEventListener</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">handleEvent</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">listenEvent</button>
+                    </div>
+
+                    <button class="btn btn-pista"
+                        onclick="mostrarPista('Pista: Es el método moderno para &quot;escuchar&quot; eventos')">💡
+                        Pista</button>
+                </div>
+
+                <div class="btn-grupo" style="margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="retrocederNivel()">← Anterior</button>
+                    <button class="btn btn-primary" onclick="avanzarNivel()">Siguiente →</button>
+                </div>
+            </div>
+
+            <!-- NIVEL 4: MANIPULACIÓN DEL DOM -->
+            <div class="nivel oculto" data-nivel="4" style="display: none;">
+                <h2 class="nivel-titulo">📝 Nivel 4: Manipulación del DOM</h2>
+                <p class="nivel-descripcion">El DOM es la estructura de tu página HTML. Con JavaScript puedes cambiar,
+                    agregar o eliminar elementos.</p>
+
+                <div class="nivel-contenido">
+                    <div class="contenido-titulo">¿Qué es el DOM?</div>
+                    <p class="contenido-texto">DOM significa "Document Object Model". Es la representación de tu HTML
+                        como un árbol de objetos que JavaScript puede manipular.</p>
+
+                    <div class="contenido-titulo">Métodos principales:</div>
+
+                    <p class="contenido-texto"><strong>Seleccionar elementos:</strong></p>
+                    <div class="codigo-ejemplo">
+                        document.getElementById('id'); // Por ID
+                        document.querySelector('.clase'); // Por selector CSS
+                        document.querySelectorAll('p'); // Todos los p
+                    </div>
+
+                    <p class="contenido-texto"><strong>Cambiar contenido:</strong></p>
+                    <div class="codigo-ejemplo">
+                        elemento.textContent = "Nuevo texto";
+                        elemento.innerHTML = "&lt;p&gt;HTML&lt;/p&gt;";
+                    </div>
+
+                    <p class="contenido-texto"><strong>Agregar/Quitar clases:</strong></p>
+                    <div class="codigo-ejemplo">
+                        elemento.classList.add('activo');
+                        elemento.classList.remove('inactivo');
+                    </div>
+                </div>
+
+                <div class="ejercicio-container">
+                    <h3 class="ejercicio-titulo">✏️ Ejercicio: Completa el código</h3>
+                    <p class="ejercicio-pregunta">¿Cuál es el método para seleccionar un elemento por ID?</p>
+                    <input type="text" class="input-respuesta" id="respuesta-dom"
+                        placeholder="Escribe el método (sin paréntesis)">
+                    <div class="btn-grupo">
+                        <button class="btn btn-primary" onclick="verificarDOM()">Verificar</button>
+                        <button class="btn btn-pista" onclick="mostrarPista('Pista: getElementBy...')">💡 Pista</button>
+                    </div>
+                </div>
+
+                <div class="btn-grupo" style="margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="retrocederNivel()">← Anterior</button>
+                    <button class="btn btn-primary" onclick="avanzarNivel()">Siguiente →</button>
+                </div>
+            </div>
+
+            <!-- NIVEL 5: ARRAYS -->
+            <div class="nivel oculto" data-nivel="5" style="display: none;">
+                <h2 class="nivel-titulo">📚 Nivel 5: Arrays y Métodos</h2>
+                <p class="nivel-descripcion">Los arrays son listas de datos. Con los métodos de arrays puedes filtrar,
+                    transformar y procesar datos de forma eficiente.</p>
+
+                <div class="nivel-contenido">
+                    <div class="contenido-titulo">¿Qué es un Array?</div>
+                    <p class="contenido-texto">Un array es una lista ordenada de elementos. Cada elemento tiene una
+                        posición (índice) que comienza en 0.</p>
+
+                    <div class="codigo-ejemplo">
+                        const frutas = ["manzana", "plátano", "naranja"];
+                        console.log(frutas[0]); // "manzana"
+                        console.log(frutas.length); // 3
+                    </div>
+
+                    <div class="contenido-titulo">Métodos útiles:</div>
+
+                    <p class="contenido-texto"><strong>push()</strong> - Agregar elemento al final</p>
+                    <div class="codigo-ejemplo">frutas.push("fresa");</div>
+
+                    <p class="contenido-texto"><strong>pop()</strong> - Eliminar último elemento</p>
+                    <div class="codigo-ejemplo">frutas.pop();</div>
+
+                    <p class="contenido-texto"><strong>map()</strong> - Transformar cada elemento</p>
+                    <div class="codigo-ejemplo">
+                        const numeros = [1, 2, 3];
+                        const dobles = numeros.map(n => n * 2); // [2, 4, 6]
+                    </div>
+
+                    <p class="contenido-texto"><strong>filter()</strong> - Filtrar elementos</p>
+                    <div class="codigo-ejemplo">
+                        const pares = numeros.filter(n => n % 2 === 0);
+                    </div>
+                </div>
+
+                <div class="ejercicio-container">
+                    <h3 class="ejercicio-titulo">✏️ Ejercicio: Métodos de arrays</h3>
+                    <p class="ejercicio-pregunta">¿Cuál método transforma cada elemento de un array?</p>
+
+                    <div class="opciones-grid">
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">convert()</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'correcta')">map()</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">change()</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">transform()</button>
+                    </div>
+
+                    <button class="btn btn-pista"
+                        onclick="mostrarPista('Pista: Es un método que mapea (transforma) cada elemento')">💡
+                        Pista</button>
+                </div>
+
+                <div class="btn-grupo" style="margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="retrocederNivel()">← Anterior</button>
+                    <button class="btn btn-primary" onclick="avanzarNivel()">Siguiente →</button>
+                </div>
+            </div>
+
+            <!-- NIVEL 6: PROYECTO INTERACTIVO -->
+            <div class="nivel oculto" data-nivel="6" style="display: none;">
+                <h2 class="nivel-titulo">🚀 Nivel 6: Proyecto Interactivo</h2>
+                <p class="nivel-descripcion">¡Excelente! Has aprendido lo fundamental de JavaScript. Ahora crearás una
+                    aplicación interactiva real.</p>
+
+                <div class="nivel-contenido">
+                    <div class="contenido-titulo">Proyecto: Gestor de Tareas (TODO App)</div>
+
+                    <p class="contenido-texto">Debes crear una aplicación web que permita:</p>
+
+                    <p class="contenido-texto">✅ Agregar nuevas tareas</p>
+                    <p class="contenido-texto">✅ Marcar tareas como completadas</p>
+                    <p class="contenido-texto">✅ Eliminar tareas</p>
+                    <p class="contenido-texto">✅ Guardar datos en localStorage</p>
+
+                    <div class="contenido-titulo" style="margin-top: 1.5rem;">Requisitos técnicos:</div>
+                    <p class="contenido-texto">• Usar HTML5 para la estructura</p>
+                    <p class="contenido-texto">• Usar CSS para los estilos</p>
+                    <p class="contenido-texto">• Usar JavaScript con eventos y DOM</p>
+                    <p class="contenido-texto">• Usar al menos un array y sus métodos</p>
+                    <p class="contenido-texto">• Usar localStorage para guardar datos</p>
+
+                    <div class="codigo-ejemplo" style="margin-top: 1rem;">
+                        // Ejemplo de estructura
+                        const tareas = [];
+                        function agregarTarea(titulo) { ... }
+                        function eliminarTarea(id) { ... }
+                        function marcarCompleta(id) { ... }
+                    </div>
+                </div>
+
+                <div class="ejercicio-container">
+                    <h3 class="ejercicio-titulo">✔️ Verificar Proyecto Completado</h3>
+                    <p class="ejercicio-pregunta">¿Ya completaste tu aplicación de tareas?</p>
+
+                    <div class="opciones-grid">
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'correcta')">✅ Sí, funciona
+                            perfectamente</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">⏳ Aún estoy
+                            trabajando</button>
+                    </div>
+                </div>
+
+                <div class="btn-grupo" style="margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="retrocederNivel()">← Anterior</button>
+                    <button class="btn btn-primary" onclick="completarCurso()">🎉 ¡Completar Curso!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="cursos.js"></script>
+    <script>
+        const curso = new CursoGamificado('javascript');
+
+        function mostrarNivel(numero) {
+            document.querySelectorAll('.nivel').forEach(nivel => {
+                nivel.style.display = 'none';
+            });
+            const nivel = document.querySelector(`[data-nivel="${numero}"]`);
+            if (nivel) {
+                nivel.style.display = 'block';
+                document.getElementById('nivel-actual').textContent = numero;
+            }
+        }
+
+        function verificarRespuesta(elemento, tipo) {
+            if (tipo === 'correcta') {
+                elemento.classList.add('correcto');
+                curso.verificarRespuesta('correcto', 'correcto', true);
+                setTimeout(() => {
+                    elemento.classList.remove('correcto');
+                    elemento.disabled = true;
+                }, 500);
+            } else {
+                elemento.classList.add('incorrecto');
+                curso.verificarRespuesta('incorrecto', 'incorrecto', true);
+                setTimeout(() => {
+                    elemento.classList.remove('incorrecto');
+                }, 500);
+            }
+        }
+
+        function verificarDOM() {
+            const input = document.getElementById('respuesta-dom');
+            const respuesta = input.value.trim();
+            if (curso.verificarRespuesta(respuesta, 'getElementById')) {
+                input.disabled = true;
+            }
+        }
+
+        function avanzarNivel() {
+            if (curso.nivelActual < 6) {
+                curso.nivelActual++;
+                curso.subirNivel();
+                mostrarNivel(curso.nivelActual);
+            }
+        }
+
+        function retrocederNivel() {
+            if (curso.nivelActual > 1) {
+                curso.nivelActual--;
+                mostrarNivel(curso.nivelActual);
+            }
+        }
+
+        function mostrarPista(texto) {
+            curso.mostrarPista(texto);
+        }
+
+        function completarCurso() {
+            curso.nivelActual = 6;
+            curso.nivel = 6;
+            curso.xp = 300;
+            curso.guardarProgreso();
+            curso.mostrarConfetti();
+            setTimeout(() => {
+                alert('🎉 ¡Felicidades! Has completado el curso de JavaScript.\n\nXP Total: 300\nNivel: 6');
+                volverAlInicio();
+            }, 1000);
+        }
+
+        // Mostrar primer nivel al cargar
+        mostrarNivel(curso.nivelActual);
+    </script>
+</body>
+
+</html>

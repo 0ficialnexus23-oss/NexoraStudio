@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso: HTML y CSS desde Cero | Nexora Academy</title>
+    <link rel="stylesheet" href="cursos.css">
+</head>
+
+<body>
+    <!-- HEADER DEL CURSO -->
+    <div class="curso-header-top">
+        <div class="header-container">
+            <div class="logo-back">
+                <button class="back-btn" onclick="volverAlInicio()">←</button>
+                <span>Nexora Academy</span>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">❤️ Vidas</span>
+                    <span class="stat-value vidas" id="vidas">7</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">⭐ XP</span>
+                    <span class="stat-value xp" id="xp">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🏆 Nivel</span>
+                    <span class="stat-value level" id="nivel">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">📊 Progreso</span>
+                    <span class="stat-value" id="progreso">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="course-container">
+        <!-- PANEL DE PROGRESO -->
+        <div class="progress-panel">
+            <h3 class="progress-title">📈 Tu Progreso</h3>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-info">
+                <span class="progress-percent">Completado: <span id="progreso">0</span>%</span>
+                <span class="progress-nivel">Nivel <span id="nivel-actual">1</span>/6</span>
+            </div>
+        </div>
+
+        <!-- CONTENIDO DEL CURSO -->
+        <div class="nivel-container" id="nivel-container">
+            <!-- NIVEL 1: INTRODUCCIÓN HTML -->
+            <div class="nivel" data-nivel="1">
+                <h2 class="nivel-titulo">🌐 Nivel 1: Introducción a HTML</h2>
+                <p class="nivel-descripcion">HTML es el lenguaje de marcado que utilizamos para crear la estructura de
+                    las páginas web. Es como el esqueleto de un edificio.</p>
+
+                <div class="nivel-contenido">
+                    <div class="contenido-titulo">¿Qué es HTML?</div>
+                    <p class="contenido-texto">HTML significa "HyperText Markup Language" (Lenguaje de Marcas de
+                        Hipertexto). Utiliza "etiquetas" para marcar diferentes tipos de contenido en una página web.
+                    </p>
+
+                    <div class="contenido-titulo">Ejemplo básico:</div>
+                    <div class="codigo-ejemplo">
+                        &lt;!DOCTYPE html&gt;
+                        &lt;html&gt;
+                        &lt;head&gt;
+                        &lt;title&gt;Mi primera página&lt;/title&gt;
+                        &lt;/head&gt;
+                        &lt;body&gt;
+                        &lt;h1&gt;¡Hola Mundo!&lt;/h1&gt;
+                        &lt;/body&gt;
+                        &lt;/html&gt;
+                    </div>
+
+                    <p class="contenido-texto"><strong>¿Para qué sirve?</strong> HTML es la base de todas las páginas
+                        web. Define la estructura y el contenido: títulos, párrafos, imágenes, enlaces, etc.</p>
+                </div>
+
+                <div class="ejercicio-container">
+                    <h3 class="ejercicio-titulo">✏️ Ejercicio: Pregunta Rápida</h3>
+                    <p class="ejercicio-pregunta">¿Qué significa la "M" en HTML?</p>
+
+                    <div class="opciones-grid">
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">Markup</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">Media</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'correcta')">Marcas</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">Modelo</button>
+                    </div>
+
+                    <button class="btn btn-pista"
+                        onclick="mostrarPista('Pista: La M significa las &quot;marcas&quot; (tags) que usamos en HTML')">💡
+                        Ver Pista</button>
+                </div>
+
+                <div class="btn-grupo">
+                    <button class="btn btn-primary" onclick="avanzarNivel()">Siguiente Nivel →</button>
+                </div>
+            </div>
+
+            <!-- NIVEL 2: ETIQUETAS BÁSICAS -->
+            <div class="nivel oculto" data-nivel="2" style="display: none;">
+                <h2 class="nivel-titulo">🏷️ Nivel 2: Etiquetas Básicas</h2>
+                <p class="nivel-descripcion">Las etiquetas son comandos que le dicen al navegador cómo mostrar el
+                    contenido. Siempre vienen en pares: una de apertura y otra de cierre.</p>
+
+                <div class="nivel-contenido">
+                    <div class="contenido-titulo">Las etiquetas más comunes:</div>
+
+                    <p class="contenido-texto"><strong>&lt;h1&gt; a &lt;h6&gt;</strong> - Títulos (h1 es el más
+                        importante)</p>
+                    <div class="codigo-ejemplo">&lt;h1&gt;Título principal&lt;/h1&gt;</div>
+
+                    <p class="contenido-texto"><strong>&lt;p&gt;</strong> - Párrafos de texto</p>
+                    <div class="codigo-ejemplo">&lt;p&gt;Este es un párrafo.&lt;/p&gt;</div>
+
+                    <p class="contenido-texto"><strong>&lt;a&gt;</strong> - Enlaces</p>
+                    <div class="codigo-ejemplo">&lt;a href="https://google.com"&gt;Ir a Google&lt;/a&gt;</div>
+
+                    <p class="contenido-texto"><strong>&lt;img&gt;</strong> - Imágenes</p>
+                    <div class="codigo-ejemplo">&lt;img src="imagen.jpg" alt="Descripción"&gt;</div>
+                </div>
+
+                <div class="ejercicio-container">
+                    <h3 class="ejercicio-titulo">✏️ Ejercicio: Completa el código</h3>
+                    <p class="ejercicio-pregunta">Completa la etiqueta de párrafo:</p>
+                    <div class="codigo-ejemplo" style="margin-bottom: 1rem;">
+                        &lt;p&gt;Bienvenido a HTML&lt;___&gt;
+                    </div>
+                    <input type="text" class="input-respuesta" id="respuesta-etiqueta"
+                        placeholder="Escribe la etiqueta que falta (sin < >)">
+                    <div class="btn-grupo">
+                        <button class="btn btn-primary" onclick="verificarEtiqueta()">Verificar</button>
+                        <button class="btn btn-pista" onclick="mostrarPista('Pista: Usa la etiqueta de cierre /p')">💡
+                            Pista</button>
+                    </div>
+                </div>
+
+                <div class="btn-grupo" style="margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="retrocederNivel()">← Anterior</button>
+                    <button class="btn btn-primary" onclick="avanzarNivel()">Siguiente →</button>
+                </div>
+            </div>
+
+            <!-- NIVEL 3: FORMULARIOS -->
+            <div class="nivel oculto" data-nivel="3" style="display: none;">
+                <h2 class="nivel-titulo">📝 Nivel 3: Formularios HTML</h2>
+                <p class="nivel-descripcion">Los formularios permiten que los usuarios envíen información. Son
+                    esenciales para recopilar datos en una página web.</p>
+
+                <div class="nivel-contenido">
+                    <div class="contenido-titulo">Elementos de formularios:</div>
+
+                    <p class="contenido-texto"><strong>&lt;form&gt;</strong> - Contenedor del formulario</p>
+                    <p class="contenido-texto"><strong>&lt;input&gt;</strong> - Campo de entrada de texto</p>
+                    <p class="contenido-texto"><strong>&lt;textarea&gt;</strong> - Área para textos largos</p>
+                    <p class="contenido-texto"><strong>&lt;button&gt;</strong> - Botón para enviar</p>
+
+                    <div class="contenido-titulo" style="margin-top: 1.5rem;">Ejemplo completo:</div>
+                    <div class="codigo-ejemplo">
+                        &lt;form&gt;
+                        &lt;input type="text" placeholder="Tu nombre"&gt;
+                        &lt;input type="email" placeholder="Tu email"&gt;
+                        &lt;textarea placeholder="Tu mensaje"&gt;&lt;/textarea&gt;
+                        &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+                        &lt;/form&gt;
+                    </div>
+                </div>
+
+                <div class="ejercicio-container">
+                    <h3 class="ejercicio-titulo">✏️ Ejercicio: Opción múltiple</h3>
+                    <p class="ejercicio-pregunta">¿Cuál es el atributo correcto para un campo de email?</p>
+
+                    <div class="opciones-grid">
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">type="mail"</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'correcta')">type="email"</button>
+                        <button class="opcion-btn"
+                            onclick="verificarRespuesta(this, 'incorrecta')">type="correo"</button>
+                        <button class="opcion-btn"
+                            onclick="verificarRespuesta(this, 'incorrecta')">type="e-mail"</button>
+                    </div>
+
+                    <button class="btn btn-pista"
+                        onclick="mostrarPista('Pista: El atributo correcto es &quot;email&quot; en inglés')">💡
+                        Pista</button>
+                </div>
+
+                <div class="btn-grupo" style="margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="retrocederNivel()">← Anterior</button>
+                    <button class="btn btn-primary" onclick="avanzarNivel()">Siguiente →</button>
+                </div>
+            </div>
+
+            <!-- NIVEL 4: CSS BÁSICO -->
+            <div class="nivel oculto" data-nivel="4" style="display: none;">
+                <h2 class="nivel-titulo">🎨 Nivel 4: CSS Básico</h2>
+                <p class="nivel-descripcion">CSS (Cascading Style Sheets) se utiliza para dar estilo y color a nuestras
+                    páginas HTML. Es como maquillaje para tu contenido.</p>
+
+                <div class="nivel-contenido">
+                    <div class="contenido-titulo">¿Cómo se usa CSS?</div>
+                    <p class="contenido-texto">CSS tiene tres formas de aplicarse:</p>
+
+                    <p class="contenido-texto" style="margin-top: 1rem;"><strong>1. En línea (Inline):</strong></p>
+                    <div class="codigo-ejemplo">&lt;p style="color: blue; font-size: 20px;"&gt;Texto azul&lt;/p&gt;
+                    </div>
+
+                    <p class="contenido-texto"><strong>2. En el &lt;head&gt;:</strong></p>
+                    <div class="codigo-ejemplo">
+                        &lt;style&gt;
+                        p { color: red; }
+                        &lt;/style&gt;
+                    </div>
+
+                    <p class="contenido-texto"><strong>3. En archivo externo:</strong></p>
+                    <div class="codigo-ejemplo">&lt;link rel="stylesheet" href="estilos.css"&gt;</div>
+                </div>
+
+                <div class="ejercicio-container">
+                    <h3 class="ejercicio-titulo">✏️ Ejercicio: Propiedades CSS</h3>
+                    <p class="ejercicio-pregunta">¿Cuál propiedad CSS cambia el color del texto?</p>
+
+                    <div class="opciones-grid">
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">text-color</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'correcta')">color</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">font-color</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">text-fill</button>
+                    </div>
+
+                    <button class="btn btn-pista"
+                        onclick="mostrarPista('Pista: Es una palabra simple que significa &quot;color&quot;')">💡
+                        Pista</button>
+                </div>
+
+                <div class="btn-grupo" style="margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="retrocederNivel()">← Anterior</button>
+                    <button class="btn btn-primary" onclick="avanzarNivel()">Siguiente →</button>
+                </div>
+            </div>
+
+            <!-- NIVEL 5: FLEXBOX -->
+            <div class="nivel oculto" data-nivel="5" style="display: none;">
+                <h2 class="nivel-titulo">📦 Nivel 5: Flexbox - Layouts Modernos</h2>
+                <p class="nivel-descripcion">Flexbox es un método moderno para crear layouts responsivos y que se
+                    adapten a cualquier pantalla.</p>
+
+                <div class="nivel-contenido">
+                    <div class="contenido-titulo">¿Qué es Flexbox?</div>
+                    <p class="contenido-texto">Flexbox facilita alinear y distribuir elementos en contenedores,
+                        especialmente para crear diseños responsivos.</p>
+
+                    <div class="contenido-titulo" style="margin-top: 1.5rem;">Propiedades principales:</div>
+
+                    <p class="contenido-texto"><strong>display: flex</strong> - Activa flexbox</p>
+                    <p class="contenido-texto"><strong>justify-content</strong> - Alinea horizontalmente</p>
+                    <p class="contenido-texto"><strong>align-items</strong> - Alinea verticalmente</p>
+                    <p class="contenido-texto"><strong>flex-direction</strong> - Define la dirección (row o column)</p>
+
+                    <div class="codigo-ejemplo" style="margin-top: 1rem;">
+                        .contenedor {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        gap: 1rem;
+                        }
+                    </div>
+                </div>
+
+                <div class="ejercicio-container">
+                    <h3 class="ejercicio-titulo">✏️ Ejercicio: Completa el código</h3>
+                    <p class="ejercicio-pregunta">¿Qué propiedad activa Flexbox?</p>
+                    <input type="text" class="input-respuesta" id="respuesta-flexbox"
+                        placeholder="Escribe la propiedad CSS">
+                    <div class="btn-grupo">
+                        <button class="btn btn-primary" onclick="verificarFlexbox()">Verificar</button>
+                        <button class="btn btn-pista"
+                            onclick="mostrarPista('Pista: Es una propiedad de display que empieza con &quot;f&quot;')">💡
+                            Pista</button>
+                    </div>
+                </div>
+
+                <div class="btn-grupo" style="margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="retrocederNivel()">← Anterior</button>
+                    <button class="btn btn-primary" onclick="avanzarNivel()">Siguiente →</button>
+                </div>
+            </div>
+
+            <!-- NIVEL 6: PROYECTO FINAL -->
+            <div class="nivel oculto" data-nivel="6" style="display: none;">
+                <h2 class="nivel-titulo">🏆 Nivel 6: Proyecto Final - Tu Portfolio</h2>
+                <p class="nivel-descripcion">¡Felicidades! Has aprendido lo básico de HTML y CSS. Ahora debes crear tu
+                    primer portfolio.</p>
+
+                <div class="nivel-contenido">
+                    <div class="contenido-titulo">Requisitos del proyecto:</div>
+
+                    <p class="contenido-texto">✅ Una página con estructura HTML5 correcta</p>
+                    <p class="contenido-texto">✅ Un título principal (h1) y al menos 3 títulos secundarios</p>
+                    <p class="contenido-texto">✅ Un párrafo de presentación sobre ti</p>
+                    <p class="contenido-texto">✅ Una sección de proyectos (mínimo 2)</p>
+                    <p class="contenido-texto">✅ Un formulario de contacto</p>
+                    <p class="contenido-texto">✅ Estilos CSS con al menos 5 propiedades diferentes</p>
+                    <p class="contenido-texto">✅ Responsive (se vea bien en celular)</p>
+
+                    <div class="contenido-titulo" style="margin-top: 1.5rem;">📝 Pasos:</div>
+                    <p class="contenido-texto">1. Crea un archivo llamado portfolio.html</p>
+                    <p class="contenido-texto">2. Crea un archivo llamado portfolio.css</p>
+                    <p class="contenido-texto">3. Sigue los requisitos anteriores</p>
+                    <p class="contenido-texto">4. ¡Comparte tu portfolio cuando lo termines!</p>
+                </div>
+
+                <div class="ejercicio-container">
+                    <h3 class="ejercicio-titulo">✔️ Verificar Proyecto Completado</h3>
+                    <p class="ejercicio-pregunta">¿Ya completaste tu portfolio? Selecciona una opción:</p>
+
+                    <div class="opciones-grid">
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'correcta')">✅ Sí, lo
+                            completé</button>
+                        <button class="opcion-btn" onclick="verificarRespuesta(this, 'incorrecta')">⏳ Aún estoy
+                            trabajando</button>
+                    </div>
+                </div>
+
+                <div class="btn-grupo" style="margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="retrocederNivel()">← Anterior</button>
+                    <button class="btn btn-primary" onclick="completarCurso()">🎉 ¡Completar Curso!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="cursos.js"></script>
+    <script>
+        const curso = new CursoGamificado('html-css');
+
+        function mostrarNivel(numero) {
+            document.querySelectorAll('.nivel').forEach(nivel => {
+                nivel.style.display = 'none';
+            });
+            const nivel = document.querySelector(`[data-nivel="${numero}"]`);
+            if (nivel) {
+                nivel.style.display = 'block';
+                document.getElementById('nivel-actual').textContent = numero;
+            }
+        }
+
+        function verificarRespuesta(elemento, tipo) {
+            if (tipo === 'correcta') {
+                elemento.classList.add('correcto');
+                curso.verificarRespuesta('correcto', 'correcto', true);
+                setTimeout(() => {
+                    elemento.classList.remove('correcto');
+                    elemento.disabled = true;
+                }, 500);
+            } else {
+                elemento.classList.add('incorrecto');
+                curso.verificarRespuesta('incorrecto', 'incorrecto', true);
+                setTimeout(() => {
+                    elemento.classList.remove('incorrecto');
+                }, 500);
+            }
+        }
+
+        function verificarEtiqueta() {
+            const input = document.getElementById('respuesta-etiqueta');
+            const respuesta = input.value.trim();
+            if (curso.verificarRespuesta(respuesta, '/p')) {
+                input.disabled = true;
+            }
+        }
+
+        function verificarFlexbox() {
+            const input = document.getElementById('respuesta-flexbox');
+            const respuesta = input.value.trim();
+            if (curso.verificarRespuesta(respuesta, 'flex')) {
+                input.disabled = true;
+            }
+        }
+
+        function avanzarNivel() {
+            if (curso.nivelActual < 6) {
+                curso.nivelActual++;
+                curso.subirNivel();
+                mostrarNivel(curso.nivelActual);
+            }
+        }
+
+        function retrocederNivel() {
+            if (curso.nivelActual > 1) {
+                curso.nivelActual--;
+                mostrarNivel(curso.nivelActual);
+            }
+        }
+
+        function mostrarPista(texto) {
+            curso.mostrarPista(texto);
+        }
+
+        function completarCurso() {
+            curso.nivelActual = 6;
+            curso.nivel = 6;
+            curso.xp = 300;
+            curso.guardarProgreso();
+            curso.mostrarConfetti();
+            setTimeout(() => {
+                alert('🎉 ¡Felicidades! Has completado el curso de HTML y CSS.\n\nXP Total: 300\nNivel: 6');
+                volverAlInicio();
+            }, 1000);
+        }
+
+        // Mostrar primer nivel al cargar
+        mostrarNivel(curso.nivelActual);
+    </script>
+</body>
+
+</html>
